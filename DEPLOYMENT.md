@@ -3,17 +3,17 @@
 ## 배포 구조
 
 - 저장소: `https://github.com/jsbang01357/mhm.jisong.dev` (`main`)
-- Cloudflare Pages 프로젝트: `mhm-jisong-dev` (Git 연결 없음, Wrangler로 수동 업로드)
+- Cloudflare Worker(정적 자산): `mhm-jisong-dev` · 설정 `wrangler.jsonc`
 - 커스텀 도메인: `mhm.jisong.dev`
 - 이전 주소 `mhm.medicalframe.ai`(Pages 프로젝트 `mhm-medicalframe-ai`)는 2026-12-21 폐기
 - Canonical book source: `book/`
 
-공개 파일만 올린다. `book/`은 업로드하지 않는다. `downloads/MHMbook.pdf`(약 24.4MiB)는 Pages 파일 한도 25MiB에 가깝다. PDF를 다시 빌드하면 크기를 먼저 확인한다.
+공개 파일만 올린다. `book/`은 업로드하지 않는다. `downloads/MHMbook.pdf`(약 24.4MiB)는 정적 자산 파일 한도 25MiB에 가깝다. PDF를 다시 빌드하면 크기를 먼저 확인한다.
 
 ```bash
-rm -rf tmp/pages-dist && mkdir -p tmp/pages-dist
-cp -R index.html styles.css LICENSE .nojekyll assets downloads tmp/pages-dist/
-wrangler pages deploy tmp/pages-dist --project-name mhm-jisong-dev --branch main
+rm -rf tmp/site-dist && mkdir -p tmp/site-dist
+cp -R index.html styles.css LICENSE .nojekyll assets downloads tmp/site-dist/
+wrangler deploy
 curl -I https://mhm.jisong.dev/
 ```
 
