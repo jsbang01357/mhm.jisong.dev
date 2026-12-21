@@ -5,7 +5,7 @@
 - 저장소: `https://github.com/jsbang01357/mhm.jisong.dev` (`main`)
 - Cloudflare Worker(정적 자산): `mhm-jisong-dev` · 설정 `wrangler.jsonc`
 - 커스텀 도메인: `mhm.jisong.dev`
-- 이전 주소 `mhm.medicalframe.ai`(Pages 프로젝트 `mhm-medicalframe-ai`)는 2026-12-21 폐기
+- 이전 주소 `mhm.medicalframe.ai`(Pages 프로젝트 `mhm-medicalframe-ai`)는 2026-12-21 폐기 (도메인·DNS·Pages 프로젝트 모두 삭제)
 - Canonical book source: `book/`
 
 공개 파일만 올린다. `book/`은 업로드하지 않는다. `downloads/MHMbook.pdf`(약 24.4MiB)는 정적 자산 파일 한도 25MiB에 가깝다. PDF를 다시 빌드하면 크기를 먼저 확인한다.
