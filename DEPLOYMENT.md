@@ -1,13 +1,21 @@
-# mhm.medicalframe.ai 배포 메모
+# mhm.jisong.dev 배포 메모
 
-## GitHub Pages
+## 배포 구조
 
-- Repository: `https://github.com/MedicalFrame/mhm.medicalframe.ai`
-- Pages source: `main` branch, repository root
-- Custom domain: `mhm.medicalframe.ai`
-- CNAME file: `CNAME`
-- HTTPS: Cloudflare에서 제공
+- 저장소: `https://github.com/jsbang01357/mhm.jisong.dev` (`main`)
+- Cloudflare Pages 프로젝트: `mhm-jisong-dev` (Git 연결 없음, Wrangler로 수동 업로드)
+- 커스텀 도메인: `mhm.jisong.dev`
+- 이전 주소 `mhm.medicalframe.ai`(Pages 프로젝트 `mhm-medicalframe-ai`)는 2026-12-21 폐기
 - Canonical book source: `book/`
+
+공개 파일만 올린다. `book/`은 업로드하지 않는다. `downloads/MHMbook.pdf`(약 24.4MiB)는 Pages 파일 한도 25MiB에 가깝다. PDF를 다시 빌드하면 크기를 먼저 확인한다.
+
+```bash
+rm -rf tmp/pages-dist && mkdir -p tmp/pages-dist
+cp -R index.html styles.css LICENSE .nojekyll assets downloads tmp/pages-dist/
+wrangler pages deploy tmp/pages-dist --project-name mhm-jisong-dev --branch main
+curl -I https://mhm.jisong.dev/
+```
 
 ## 현재 산출물
 
@@ -22,8 +30,7 @@
 - `downloads/hyperframe-strategy.md`: 공개용 HyperFrame 전략 요약
 - `book/`: MHMbook 원천 원고와 빌드 파이프라인
 - `LICENSE`: MIT License
-- `CNAME`: `mhm.medicalframe.ai`
-- `.nojekyll`: GitHub Pages 정적 파일 보호용
+- `.nojekyll`: 정적 파일 보호용
 
 ## 배포 전 확인
 
@@ -39,15 +46,6 @@
 - HTML 링크 검사에서 누락이 0개인가
 - 데스크톱/모바일 렌더링에서 가로 넘침이 없는가
 - 외부 공개 문서에 내부 과격 표현이 남지 않았는가
-
-## 현재 배포 확인
-
-- `https://mhm.medicalframe.ai/`: 200 OK
-- GitHub Pages status: `built`
-- HTML 링크/이미지 검사: 참조 17개, 누락 0개
-- 라이브 PDF: 129쪽, 제목 `나는 딴 돈의 절반만 가져가`
-- 라이브 Markdown: `OpenFrame`, `Open Source MIT License` 표기 확인
-- Cloudflare 이메일 보호 잡음 방지를 위해 footer 이메일은 텍스트로 표시한다.
 
 ## 갱신 순서
 

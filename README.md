@@ -1,4 +1,4 @@
-# mhm.medicalframe.ai
+# mhm.jisong.dev
 
 `나는 딴 돈의 절반만 가져가` 책과 HyperFrame Suite 전략을 함께 보여주는 정적 웹사이트입니다.
 
@@ -45,5 +45,5 @@ python3 00_management/scripts/build_mhmbook_pdf.py
 - 공개 전략 문서가 갱신되면 `downloads/hyperframe-strategy.md`를 다시 복사한다.
 - 첫 화면에서는 반드시 책 제목, 핵심 문장, HyperFrame 포지션이 함께 보여야 한다.
 - 첫 화면 표지는 `assets/cover/book-cover.png`를 사용한다.
-- 공개 표기는 `MedicalFrame Inc. company asset · Open Source MIT License`로 둔다.
+- 공개 표기는 `지은이 방지송 · Open Source MIT License`로 둔다.
 - 목차 영역에서는 9부 카드와 부별 삽화 9장이 모두 보여야 한다.
