@@ -12,7 +12,7 @@
 
 ```bash
 rm -rf tmp/site-dist && mkdir -p tmp/site-dist
-cp -R index.html styles.css LICENSE .nojekyll assets downloads tmp/site-dist/
+cp -R index.html styles.css booksite.js LICENSE .nojekyll assets downloads tmp/site-dist/
 wrangler deploy
 curl -I https://mhm.jisong.dev/
 ```
